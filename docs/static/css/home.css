@@ -1,0 +1,155 @@
+/* The original Muli variable font, Latin subset. */
+@font-face {
+  font-family: Muli;
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/Muli.woff2") format("woff2");
+}
+:root {
+  --ink: #22233b;
+  --text: #56576e;
+  --sky: #1ea9fe;
+  --blue: #006cae;
+  --space: 160px;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 85px }
+body { margin: 0; font: 16px/1.6 Muli, sans-serif; color: var(--text) }
+.container { width: min(100% - 30px, 1140px); margin-inline: auto }
+img { display: block; height: auto; max-width: 100% }
+h1, h2, h3 { margin: 0 0 15px; line-height: 1.4; color: var(--ink); text-wrap: balance }
+h1 { font-size: 48px; font-weight: 800 }
+h1 span { white-space: nowrap }
+h2 { font-size: 36px }
+h3 { font-size: 16px }
+p { margin: 0 0 10px; text-wrap: pretty }
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--blue) }
+button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+.skip { position: fixed; top: -100px; left: 10px; padding: 10px; background: white; z-index: 4 }
+.skip:focus { top: 10px }
+nav { position: fixed; inset: 0 0 auto; z-index: 3; background: white; padding: 15px 0; border-bottom: 1px solid transparent; transition: padding .3s }
+nav.compact { padding: 5px 0; border-color: #0001 }
+#mainmenu { display: flex; padding: 0 15px; margin: 0; list-style: none }
+#mainmenu a { display: block; padding: 20px; font: 600 16px/20px Muli,sans-serif }
+#mainmenu a[aria-current], #mainmenu a:hover { color: var(--blue) }
+#toggle { display: none }
+.top { position: fixed; right: 30px; bottom: 30px; width: 50px; border-radius: 3px; background: var(--sky); line-height: 50px; font-size: 24px; color: var(--ink); text-align: center }
+.top:hover { background: var(--ink); color: white }
+
+/* Keep the opening illustration anchored to the bottom of the viewport. */
+header { position: relative; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; padding-block: 120px }
+.illustration { position: absolute; z-index: -1; width: 100%; bottom: 0 }
+.intro { width: calc(58.333% - 12.5px) }
+.stores { margin-top: 60px; display: flex; gap: 19px; flex-wrap: wrap }
+.store { flex: 0 1 253px; display: flex; align-items: center; gap: 20px; padding: 15px 50px; border-radius: 100px; color: white; background: var(--ink); transition: color .25s, background .25s, box-shadow .25s }
+.store img { width: 30px }
+.store strong, .store small { display: block; white-space: nowrap; line-height: 25.6px }
+.store strong { font-size: 18px }
+.store small { font-size: 12px }
+.store:hover { color: var(--ink); background: #ffa500; box-shadow: 0 20px 40px -15px #0005 }
+
+.features { padding-block: var(--space) }
+.features h2, .questions h2, .gallery h2 { text-align: center; margin-bottom: 60px }
+.cards, .sleep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px }
+.card { background: rgba(236,234,251,.3); padding: 30px 20px 20px; border-radius: 6px }
+.sleep, .gallery, .questions { padding-top: var(--space) }
+.screens { display: flex; align-items: flex-start; gap: 22px }
+.screens div { width: calc(50% - 11px); aspect-ratio: 371/800; overflow: hidden; border-radius: 9% / 4.2%; box-shadow: 0 22px 45px -18px rgba(34,35,59,.35) }
+/* Same two viewports as the original 1200 x 830 image. */
+.screens img { width: calc(120000% / 371); max-width: none; transform: translate(-1.666667%, -2.048193%) }
+.screens div + div img { transform: translate(-34.833333%, -2.048193%) }
+
+.gallery h2 { padding-inline: 15px; margin-bottom: 30px }
+.slides { --count: 4; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 30px; outline-offset: -4px }
+.slides picture { flex: 0 0 calc(100% / var(--count)); min-width: 0; padding-inline: 15px; scroll-snap-align: start }
+.slides img { width: 100%; border-radius: 5px; box-shadow: 0 0 20px #0002 }
+.gallery:has(.controls:not([hidden])) .slides { scrollbar-width: none }
+.controls:not([hidden]), .dots { display: flex; justify-content: center; align-items: center }
+.controls button { font-size: 24px; min-width: 44px; height: 44px; border-radius: 50% }
+.controls button:hover { color: var(--blue); background: #f7f7fb }
+.dots button { min-width: 25px; height: 30px }
+.dots button::after { content: ""; display: block; width: 10px; height: 10px; border: 1px solid #73758a; border-radius: 100%; margin: auto }
+.dots button[aria-current]::after { background: var(--sky); border-color: var(--blue) }
+#play { font-size: 16px }
+.questions { max-width: 800px; padding-bottom: 80px }
+.questions h2 { margin-bottom: 35px }
+details { border-bottom: 1px solid #e1e2ea }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 4px; cursor: pointer; color: var(--ink); font-weight: 700; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1 }
+details[open] summary::after { content: "−" }
+details p { padding: 0 32px 10px 4px }
+.download { padding-block: clamp(180px, 18vw, 320px) }
+.invitation { width: calc(50% - 15px); margin-left: auto }
+.invitation .stores { margin-top: 40px }
+footer { background: #f7f7f7; padding: 100px 0 60px }
+footer .container { display: flex; flex-wrap: wrap; gap: 40px 10% }
+footer p { margin: 20px 0 0 }
+footer h2 { font-size: 18px; margin-bottom: 25px }
+footer a[lang] { font-size: 14px }
+footer a:hover { text-decoration: underline }
+
+@media (min-width: 1500px) { .slides { --count: 6 } }
+@media (min-width: 992px) {
+  .download { background: linear-gradient(90deg, transparent 40%, white 52%), url("../images/download-bg.jpg") no-repeat left center / 50% auto }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .container { max-width: 940px }
+  .slides { --count: 3 }
+  .store { padding-inline: 25px; flex-basis: 210px }
+  .stores { gap: 15px }
+}
+@media (max-width: 991px) {
+  :root { --space: 80px }
+  body { font-size: 14px }
+  .container { max-width: 720px }
+  #mainmenu { padding: 0 }
+  #mainmenu a { padding-inline: 14px }
+  h1 { font-size: 28px }
+  .intro { width: 59% }
+  .store { flex-basis: 183px; padding: 10px 20px }
+  .store img { width: 20px }
+  .store small, .store strong { line-height: 22.4px }
+  .download { padding: 40px 0 90px }
+  .invitation { width: auto }
+}
+@media (max-width: 767px) {
+  nav { position: static; padding: 8px 0 }
+  #mainmenu { flex-wrap: wrap; justify-content: center }
+  #mainmenu a { padding: 12px 10px }
+  nav:has(#toggle:not([hidden])) { position: fixed; max-height: 90vh; overflow-y: auto }
+  #toggle:not([hidden]) { display: grid; align-content: center; justify-content: center; gap: 4px; width: 46px; height: 46px; margin-left: auto }
+  #toggle span { width: 22px; height: 2px; background: var(--blue) }
+  #toggle:not([hidden]) + ul { display: block; text-align: center }
+  #toggle:not([hidden])[aria-expanded="false"] + ul { display: none }
+  header { min-height: auto; padding: 110px 0 max(112px, 25vw) }
+  .intro { width: 100% }
+  h2 { font-size: 26px }
+  .stores { margin-top: 40px; gap: 30px; flex-direction: column; align-items: start }
+  .store { width: 183px; flex: none }
+  .features h2 { margin-bottom: 40px }
+  .cards, .sleep { grid-template-columns: 1fr; gap: 22px }
+  .sleep { padding-top: 25px }
+  .slides { --count: 3 }
+  .screens { width: min(100%, 550px); margin-inline: auto }
+  .top { width: 40px; line-height: 40px; bottom: 12px; right: 12px }
+  footer { padding: 55px 0 }
+  footer .container { flex-direction: column }
+  footer h2 { margin-bottom: 10px }
+}
+@media (max-width: 599px) { .slides { --count: 2 } }
+@media (max-width: 479px) { .slides { --count: 1 } }
+@media (max-width: 355px) {
+  header { padding-bottom: 128px }
+  .dots button { min-width: 24px }
+  .controls > button { min-width: 37px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html, .slides { scroll-behavior: smooth }
+  @keyframes enter { from { opacity: .35; transform: translateY(14px) } }
+  header .stores, .enter { animation: enter .55s ease-out }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none } }
