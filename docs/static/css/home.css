@@ -33,14 +33,14 @@ button { padding: 0; border: 0; background: none; color: var(--ink); font: inher
 nav { position: fixed; inset: 0 0 auto; z-index: 3; background: white; padding: 15px 0; border-bottom: 1px solid transparent; transition: padding .3s }
 nav.compact { padding: 5px 0; border-color: #0001 }
 nav .container { display: flex; align-items: center }
-.page-share { position: relative; margin-left: auto }
-.page-share button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--blue) }
-.page-share [role="status"]:not(:empty), .page-share input {
-  position: absolute; top: calc(100% + 24px); right: 0;
+nav .page-share { position: relative; margin-left: auto }
+nav .page-share button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--blue) }
+nav .page-share [role="status"]:not(:empty), .page-share input {
   padding: 6px 12px; color: var(--ink); background: white; border: 1px solid #e1e2ea;
   border-radius: 6px; box-shadow: 0 4px 14px #22233b14; font: 600 16px/22px Muli,sans-serif;
 }
-.page-share input { width: min(250px, 100vw - 30px) }
+nav .page-share [role="status"]:not(:empty), nav .page-share input { position: absolute; top: calc(100% + 24px); right: 0 }
+nav .page-share input { width: min(250px, 100vw - 30px) }
 #mainmenu { display: flex; padding: 0 15px; margin: 0; list-style: none }
 #mainmenu a { display: block; padding: 20px; font: 600 16px/20px Muli,sans-serif }
 #mainmenu a[aria-current], #mainmenu a:hover { color: var(--blue) }
@@ -59,6 +59,20 @@ header { position: relative; display: grid; align-items: center; min-height: 100
 .store strong { font-size: 18px }
 .store small { font-size: 12px }
 .store:hover { color: var(--ink); background: #ffa500; box-shadow: 0 20px 40px -15px #0005 }
+
+.share-invite:not([hidden]) { display: grid; grid-template-columns: 1fr 280px; gap: 32px; align-items: center; padding-top: 24px }
+.share-invite h2 { display: flex; align-items: center; gap: 32px; margin: 0; font-size: 22px }
+.share-invite h2 svg { flex: 1; width: 0; height: 40px; color: var(--sky) }
+.share-action { display: grid; grid-template-columns: minmax(0, 1fr); font-size: 16px; font-weight: 800 }
+.share-action button, .share-action [role="status"] { grid-area: 1 / 1; color: var(--blue) }
+.share-action button {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 60px; padding: 8px 16px; border-radius: 100px; background: #eaf6ff;
+}
+.share-action button:hover { background: #d7efff }
+.share-action [role="status"] { place-self: center; z-index: 1; pointer-events: none }
+.share-action [role="status"]:not(:empty) + button > * { visibility: hidden }
+.share-action input { min-width: 0; min-height: 44px; margin-top: 10px; text-align: center }
 
 .features { padding-block: var(--space) }
 .features h2, .questions h2, .gallery h2 { text-align: center; margin-bottom: 60px }
@@ -121,6 +135,8 @@ footer a:hover { text-decoration: underline }
   .store { flex-basis: 183px; padding: 10px 20px }
   .store img { width: 20px }
   .store small, .store strong { line-height: 22.4px }
+  .share-invite h2 { font-size: 18px }
+  .share-invite h2 svg { height: 30px }
   .download { padding: 40px 0 90px }
   .invitation { width: auto }
 }
@@ -131,9 +147,9 @@ footer a:hover { text-decoration: underline }
   nav:has(#toggle:not([hidden])) { position: fixed }
   nav:has(#toggle[aria-expanded="true"]) { max-height: 90vh; overflow-y: auto }
   nav .container { flex-wrap: wrap }
-  .page-share { margin-left: 4px }
-  .page-share [role="status"]:not(:empty) { top: 50%; right: 104px; transform: translateY(-50%) }
-  .page-share input { top: calc(100% + 10px) }
+  nav .page-share { margin-left: 4px }
+  nav .page-share [role="status"]:not(:empty) { top: 50%; right: 104px; transform: translateY(-50%) }
+  nav .page-share input { top: calc(100% + 10px) }
   #toggle:not([hidden]) { display: grid; align-content: center; justify-content: center; gap: 4px; width: 46px; height: 46px; margin-left: auto }
   #toggle span { width: 22px; height: 2px; background: var(--blue) }
   #toggle:not([hidden]) + ul { display: block; text-align: center; order: 1; width: 100% }
@@ -143,6 +159,9 @@ footer a:hover { text-decoration: underline }
   h2 { font-size: 26px }
   .stores { margin-top: 40px; gap: 30px; flex-direction: column; align-items: start }
   .store { width: 183px; flex: none }
+  .share-invite:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .share-invite h2 { gap: 14px; font-size: 16px }
+  .share-invite h2 svg { height: 28px }
   .features h2 { margin-bottom: 40px }
   .cards, .sleep { grid-template-columns: 1fr; gap: 22px }
   .sleep { padding-top: 25px }

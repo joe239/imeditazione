@@ -10,7 +10,7 @@
   <link rel="icon" href="/static/images/favicon.ico">
   <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">
   <link rel="preload" href="/static/fonts/Muli.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/css/home.css">
+  <link rel="stylesheet" href="/static/css/home.css?v=share2">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="iMeditazione">
@@ -87,7 +87,7 @@
       ]
     }
   </script>
-  <script src="/static/js/home.js" defer></script>
+  <script src="/static/js/home.js?v=share2" defer></script>
 </head>
 <body>
   <a class="skip" href="#home-page">Vai al contenuto</a>
@@ -105,8 +105,11 @@
       </ul>
       <div class="page-share" hidden>
         <button type="button" data-page-share aria-label="Condividi la pagina di iMeditazione" title="Condividi la pagina di iMeditazione">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 15V2.25m-4.5 4.5 4.5-4.5 4.5 4.5M7.25 9.5H5.5a1.75 1.75 0 0 0-1.75 1.75v8.5A1.75 1.75 0 0 0 5.5 21.5h13a1.75 1.75 0 0 0 1.75-1.75v-8.5A1.75 1.75 0 0 0 18.5 9.5h-1.75"/>
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <g id="share-mark" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 13H9a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V16a3 3 0 0 0-3-3h-2"/>
+              <path d="M16 20V3m-5 5 5-5 5 5M7 7 5 5m20 2 2-2"/>
+            </g>
           </svg>
         </button>
         <span role="status" aria-live="polite"></span>
@@ -136,6 +139,29 @@
         </div>
       </div>
     </header>
+
+    <section class="container page-share share-invite" aria-labelledby="share-heading" hidden>
+      <h2 id="share-heading">
+        Regala un momento di calma
+        <svg viewBox="0 0 260 40" preserveAspectRatio="none" aria-hidden="true" fill="none">
+          <linearGradient id="breath">
+            <stop stop-color="currentColor" stop-opacity=".1"/>
+            <stop offset=".5" stop-color="currentColor"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".1"/>
+          </linearGradient>
+          <path stroke="url(#breath)" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 20C28 20 38 5 65 5S101 35 130 35 168 5 195 5 232 20 260 20"/>
+          <path stroke="url(#breath)" opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 20C28 20 38 29 65 29S101 11 130 11 168 29 195 29 232 20 260 20"/>
+        </svg>
+      </h2>
+      <div class="share-action">
+        <span role="status" aria-live="polite"></span>
+        <button type="button" data-page-share aria-label="Condividi iMeditazione">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><use href="#share-mark"/></svg>
+          <span>Condividi iMeditazione</span>
+        </button>
+        <input type="text" readonly hidden aria-label="Link di iMeditazione da copiare">
+      </div>
+    </section>
 
     <section class="container features" id="funzionalità">
       <h2>Scopri le meditazioni gratuite</h2>
