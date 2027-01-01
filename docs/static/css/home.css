@@ -60,9 +60,8 @@ header { position: relative; display: grid; align-items: center; min-height: 100
 .store small { font-size: 12px }
 .store:hover { color: var(--ink); background: #ffa500; box-shadow: 0 20px 40px -15px #0005 }
 
-.share-invite:not([hidden]) { display: grid; grid-template-columns: 1fr 280px; gap: 32px; align-items: center; padding-top: 24px }
-.share-invite h2 { display: flex; align-items: center; gap: 32px; margin: 0; font-size: 22px }
-.share-invite h2 svg { flex: 1; width: 0; height: 40px; color: var(--sky) }
+.share-invite:not([hidden]) { display: grid; grid-template-columns: auto 280px; justify-content: center; gap: 24px; align-items: center; padding-top: 24px }
+.share-invite h2 { margin: 0; font-size: 22px; text-align: center }
 .share-action { display: grid; grid-template-columns: minmax(0, 1fr); font-size: 16px; font-weight: 800 }
 .share-action button, .share-action [role="status"] { grid-area: 1 / 1; color: var(--blue) }
 .share-action button {
@@ -136,7 +135,6 @@ footer a:hover { text-decoration: underline }
   .store img { width: 20px }
   .store small, .store strong { line-height: 22.4px }
   .share-invite h2 { font-size: 18px }
-  .share-invite h2 svg { height: 30px }
   .download { padding: 40px 0 90px }
   .invitation { width: auto }
 }
@@ -159,9 +157,8 @@ footer a:hover { text-decoration: underline }
   h2 { font-size: 26px }
   .stores { margin-top: 40px; gap: 30px; flex-direction: column; align-items: start }
   .store { width: 183px; flex: none }
-  .share-invite:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 14px }
-  .share-invite h2 { gap: 14px; font-size: 16px }
-  .share-invite h2 svg { height: 28px }
+  .share-invite:not([hidden]) { grid-template-columns: minmax(0, 360px); gap: 10px }
+  .share-invite h2 { font-size: 16px }
   .features h2 { margin-bottom: 40px }
   .cards, .sleep { grid-template-columns: 1fr; gap: 22px }
   .sleep { padding-top: 25px }
