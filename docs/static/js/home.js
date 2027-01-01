@@ -130,6 +130,7 @@
 
 (() => {
   const url = 'https://imeditazione.com/';
+  const title = 'iMeditazione – Meditazioni guidate in italiano';
   const text = 'Meditazioni guidate in italiano, per iPhone e Android. Gratis, offline e senza registrazione.';
   let busy = false;
   document.querySelectorAll('.page-share').forEach(share => {
@@ -152,7 +153,7 @@
       try {
         if (navigator.share) {
           try {
-            await navigator.share({ text, url });
+            await navigator.share({ title, text, url });
             return;
           } catch (error) {
             if (error?.name === 'AbortError') return;
