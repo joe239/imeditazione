@@ -32,6 +32,15 @@ button { padding: 0; border: 0; background: none; color: var(--ink); font: inher
 .skip:focus { top: 10px }
 nav { position: fixed; inset: 0 0 auto; z-index: 3; background: white; padding: 15px 0; border-bottom: 1px solid transparent; transition: padding .3s }
 nav.compact { padding: 5px 0; border-color: #0001 }
+nav .container { display: flex; align-items: center }
+.page-share { position: relative; margin-left: auto }
+.page-share button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--blue) }
+.page-share [role="status"]:not(:empty), .page-share input {
+  position: absolute; top: calc(100% + 24px); right: 0;
+  padding: 6px 12px; color: var(--ink); background: white; border: 1px solid #e1e2ea;
+  border-radius: 6px; box-shadow: 0 4px 14px #22233b14; font: 600 16px/22px Muli,sans-serif;
+}
+.page-share input { width: min(250px, 100vw - 30px) }
 #mainmenu { display: flex; padding: 0 15px; margin: 0; list-style: none }
 #mainmenu a { display: block; padding: 20px; font: 600 16px/20px Muli,sans-serif }
 #mainmenu a[aria-current], #mainmenu a:hover { color: var(--blue) }
@@ -119,10 +128,15 @@ footer a:hover { text-decoration: underline }
   nav { position: static; padding: 8px 0 }
   #mainmenu { flex-wrap: wrap; justify-content: center }
   #mainmenu a { padding: 12px 10px }
-  nav:has(#toggle:not([hidden])) { position: fixed; max-height: 90vh; overflow-y: auto }
+  nav:has(#toggle:not([hidden])) { position: fixed }
+  nav:has(#toggle[aria-expanded="true"]) { max-height: 90vh; overflow-y: auto }
+  nav .container { flex-wrap: wrap }
+  .page-share { margin-left: 4px }
+  .page-share [role="status"]:not(:empty) { top: 50%; right: 104px; transform: translateY(-50%) }
+  .page-share input { top: calc(100% + 10px) }
   #toggle:not([hidden]) { display: grid; align-content: center; justify-content: center; gap: 4px; width: 46px; height: 46px; margin-left: auto }
   #toggle span { width: 22px; height: 2px; background: var(--blue) }
-  #toggle:not([hidden]) + ul { display: block; text-align: center }
+  #toggle:not([hidden]) + ul { display: block; text-align: center; order: 1; width: 100% }
   #toggle:not([hidden])[aria-expanded="false"] + ul { display: none }
   header { min-height: auto; padding: 110px 0 max(112px, 25vw) }
   .intro { width: 100% }

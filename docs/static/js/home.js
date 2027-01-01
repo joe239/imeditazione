@@ -127,3 +127,49 @@
   schedule();
   controls.hidden = false;
 })();
+
+(() => {
+  const share = document.querySelector('.page-share');
+  if (!share) return;
+  const button = share.querySelector('[data-page-share]');
+  const status = share.querySelector('[role="status"]');
+  const link = share.querySelector('input');
+  const url = 'https://imeditazione.com/';
+  const text = 'Meditazioni guidate in italiano, per iPhone e Android. Gratis, offline e senza registrazione.';
+  let busy = false;
+  let clearStatus;
+  share.hidden = false;
+  link.value = url;
+  link.addEventListener('blur', () => { link.hidden = true; });
+  link.addEventListener('keydown', event => {
+    if (event.key === 'Escape') button.focus();
+  });
+  button.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    clearTimeout(clearStatus);
+    status.textContent = '';
+    link.hidden = true;
+    try {
+      if (navigator.share) {
+        try {
+          await navigator.share({ text, url });
+          return;
+        } catch (error) {
+          if (error?.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Copiato';
+        clearStatus = setTimeout(() => { status.textContent = ''; }, 2000);
+      } catch {
+        link.hidden = false;
+        link.focus({ preventScroll: true });
+        link.select();
+      }
+    } finally {
+      setTimeout(() => { busy = false; }, 500);
+    }
+  });
+})();
